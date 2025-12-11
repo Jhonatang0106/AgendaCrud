@@ -1,444 +1,507 @@
-<!-- Início do código HTML -->
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 
 <head>
-    <!-- Metadados do documento -->
     <meta charset="UTF-8">
-    <meta name="author" content="Wagner Cesar Vieira">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
-    <title>Agenda CRUD</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriKids | Painel Operacional</title>
 
     <!-- Google Fonts - Roboto -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 
-    <!-- Bootstrap CSS -->
+    <!-- Bootstrap CSS & Icons -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
-
-    <!-- Bootstrap Icons -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
 
-    <!-- Meu CSS -->
+    <!-- Styles -->
     <link rel="stylesheet" href="css/illegal.css">
 </head>
 
 <body>
-    <!-- Início do corpo do documento -->
-    <header>
-        <!-- Barra de navegação -->
-        <nav class="navbar navbar-expand-lg fixed-top bg-cor-menu">
-            <section class="container py-2">
-                <a href="" class="navbar-brand">
-                    <img src="images/timetable.png" width="40rem" alt="Sumiu" class="img-fluid">
-                    <span>Agenda CRUD</span>
-                </a>
-
-                <!-- Botão do menu hamburguer -->
-                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar-items"
-                    aria-current="navbar" aria-controls="navbar-items" aria-expanded="false"
-                    aria-label="Toggle navigation">
-                    <i class="bi bi-menu-button-wide"></i>
-                </button>
-
-                <!-- Itens do menu -->
-                <section class="collapse navbar-collapse" id="navbar-items">
-                    <ul class="navbar-nav me-auto mb-0 mb-lg-0">
-                        <li class="nav-item"><a href="#" class="nav-link">Home</a></li>
-                        <li class="nav-item"><a href="#topics-container" class="nav-link">Definição</a></li>
-                        <li class="nav-item"><a href="#cards-container" class="nav-link">Operações</a></li>
-                        <li class="nav-item"><a href="" class="nav-link">Sobre</a></li>
-                        <li class="nav-item"><a href="#footer" class="nav-link">Contato</a></li>
-                    </ul>
-                </section>
-            </section>
-        </nav>
+    <header class="navbar navbar-expand-lg shadow-sm bg-white sticky-top">
+        <div class="container py-2">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+                <img src="images/timetable.png" width="42" height="42" alt="Logo NutriKids">
+                <div>
+                    <span class="d-block fw-semibold text-primary">NutriKids</span>
+                    <small class="text-muted">Operações internas</small>
+                </div>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"
+                aria-controls="navMenu" aria-expanded="false" aria-label="Alternar navegação">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <nav class="collapse navbar-collapse" id="navMenu">
+                <ul class="navbar-nav ms-auto gap-lg-3">
+                    <li class="nav-item"><a class="nav-link active" href="#hero">Início</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#financeiro">Caixa</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#estoque">Estoque</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contato">Contato</a></li>
+                </ul>
+            </nav>
+        </div>
     </header>
 
-    <main class="container">
-
-        <!-- Slider -->
-        <section class="container" id="container-carousel">
-            <section class="carousel slide" id="slider" data-bs-ride="carousel" data-bs-interval="1000">
-                <!-- Indicadores do slider -->
-                <section class="carousel-indicators">
-                    <!-- Indicadores dos slides -->
-                    <button type="button" class="active" data-bs-target="#slider" data-bs-slide-to="0"
-                        aria-current="true" aria-label="Slide 1"></button>
-                    <button type="button" data-bs-target="#slider" data-bs-slide-to="1" aria-label="Slide 2"></button>
-                    <button type="button" data-bs-target="#slider" data-bs-slide-to="2" aria-label="Slide 3"></button>
-                    <button type="button" data-bs-target="#slider" data-bs-slide-to="3" aria-label="Slide 4"></button>
-                    <button type="button" data-bs-target="#slider" data-bs-slide-to="4" aria-label="Slide 5"></button>
-                </section>
-
-                <!-- Conteúdo dos slides -->
-                <section class="carousel-inner">
-                    <!-- Slide 1 -->
-                    <section class="carousel-item active">
-                        <img class="d-block w-100" src="images/persons.jpg" alt="">
-                        <section class="carousel-caption">
-                            <h4>Imagem 1</h4>
-                            <a href="" class="btn btn-primary">Veja além</a>
-                        </section>
-                    </section>
-
-                    <!-- Slide 2 -->
-                    <section class="carousel-item">
-                        <img class="d-block w-100" src="images/products.jpg" alt="">
-                        <section class="carousel-caption">
-                            <h4>Imagem 2</h4>
-                            <a href="" class="btn btn-primary">Veja além</a>
-                        </section>
-                    </section>
-
-                    <!-- Slide 3 -->
-                    <section class="carousel-item">
-                        <img class="d-block w-100" src="images/items.jpg" alt="">
-                        <section class="carousel-caption">
-                            <h4>Imagem 3</h4>
-                            <a href="" class="btn btn-primary">Veja além</a>
-                        </section>
-                    </section>
-
-                    <!-- Slide 4 -->
-                    <section class="carousel-item">
-                        <img class="d-block w-100" src="images/sales.jpg" alt="">
-                        <section class="carousel-caption">
-                            <h4>Imagem 4</h4>
-                            <a href="" class="btn btn-primary">Veja além</a>
-                        </section>
-                    </section>
-
-                    <!-- Slide 5 -->
-                    <section class="carousel-item">
-                        <img class="d-block w-100" src="images/stok.jpg" alt="">
-                        <section class="carousel-caption">
-                            <h4>Imagem 5</h4>
-                            <a href="" class="btn btn-primary">Veja além</a>
-                        </section>
-                    </section>
-                </section>
-            </section>
-        </section>
-        <!-- Fim do slider -->
-
-        <!-- Accordion -->
-        <section class="container" id="topics-container">
-            <!-- Título do Accordion -->
-            <section class="col-12">
-                <h4 class="title text-primary">Definição</h4>
-            </section>
-
-            <!-- Itens do Accordion -->
-            <section class="accordion" id="accordionPanelsStayOpenExample">
-                <!-- Item 1 - Create -->
-                <section class="accordion-item">
-                    <h2 class="accordion-header">
-                        <button class="accordion-button" type="button" data-bs-toggle="collapse"
-                            data-bs-target="#panelCreate" aria-expanded="true" aria-controls="panelCreate">
-                            Create - Inserir
-                        </button>
-                    </h2>
-                    <section id="panelCreate" class="accordion-collapse collapse">
-                        <section class="accordion-body">
-                            <!-- Descrição do Create -->
-                            <strong>A primeira operação do CRUD.</strong> Trata-se do conceito de criação, ou seja,
-                            inserir novos
-                            registros na base de dados.
-                        </section>
-                    </section>
-                </section>
-
-                <!-- Item 2 - Read -->
-                <section class="accordion-item">
-                    <h2 class="accordion-header">
-                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
-                            data-bs-target="#panelRead" aria-expanded="false" aria-controls="panelRead">
-                            Read - Consultar
-                        </button>
-                    </h2>
-                    <section id="panelRead" class="accordion-collapse collapse">
-                        <section class="accordion-body">
-                            <!-- Descrição do Read -->
-                            <strong>A segunda operação do CRUD.</strong> Refere-se à leitura ou consulta de registros
-                            existentes na
-                            base de dados.
-                        </section>
-                    </section>
-                </section>
-
-                <!-- Item 3 - Update -->
-                <section class="accordion-item">
-                    <h2 class="accordion-header">
-                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
-                            data-bs-target="#panelUpdate" aria-expanded="false" aria-controls="panelUpdate">
-                            Update - Atualizar
-                        </button>
-                    </h2>
-                    <section id="panelUpdate" class="accordion-collapse collapse">
-                        <section class="accordion-body">
-                            <!-- Descrição do Update -->
-                            <strong>A terceira operação do CRUD.</strong> Envolve a modificação de registros já
-                            existentes na base
-                            de dados.
-                        </section>
-                    </section>
-                </section>
-
-                <!-- Item 4 - Delete -->
-                <section class="accordion-item">
-                    <h2 class="accordion-header">
-                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
-                            data-bs-target="#panelDelete" aria-expanded="false" aria-controls="panelDelete">
-                            Delete - Excluir
-                        </button>
-                    </h2>
-                    <section id="panelDelete" class="accordion-collapse collapse">
-                        <section class="accordion-body">
-                            <!-- Descrição do Delete -->
-                            <strong>A quarta operação do CRUD.</strong> Trata-se da exclusão ou remoção de registros da
-                            base de
-                            dados.
-                        </section>
-                    </section>
-                </section>
-            </section>
-        </section>
-        <!-- Fim do Accordion -->
-
-        <!-- Cards com operações do CRUD -->
-        <section class="container" id="cards-container">
-            <!-- Título dos cards -->
-            <section class="col-12">
-                <h4 class="title text-primary">Operações do CRUD</h4>
-            </section>
-
-            <!-- Cards de cada operação -->
-            <section class="row row-cols-1 row-cols-md-2 g-4">
-                <!-- Card Create -->
-                <section class="col">
-                    <section class="card h-100">
-                        <img src="images/create.jpg" class="card-img-top" alt="Imagem do card Create">
-                        <section class="card-body">
-                            <h5 class="card-title">Create - Inserir</h5>
-                            <p class="card-text">A primeira operação do CRUD. Permite a inserção de novos registros
-                                na base
-                                de dados.</p>
-                            <a href="#" class="btn btn-primary">Saiba mais</a>
-                        </section>
-                    </section>
-                </section>
-
-                <!-- Card Read -->
-                <section class="col">
-                    <section class="card h-100">
-                        <img src="images/read.jpg" class="card-img-top" alt="Imagem do card Read">
-                        <section class="card-body">
-                            <h5 class="card-title">Read - Consultar</h5>
-                            <p class="card-text">A segunda operação do CRUD. Permite a consulta de registros
-                                existentes
-                                na base de dados.</p>
-                            <a href="#" class="btn btn-primary">Saiba mais</a>
-                        </section>
-                    </section>
-                </section>
-
-                <!-- Card Update -->
-                <section class="col">
-                    <section class="card h-100">
-                        <img src="images/update.jpg" class="card-img-top" alt="Imagem do card Update">
-                        <section class="card-body">
-                            <h5 class="card-title">Update - Atualizar</h5>
-                            <p class="card-text">A terceira operação do CRUD. Permite a modificação de registros já
-                                existentes
-                                na base de dados.</p>
-                            <a href="#" class="btn btn-primary">Saiba mais</a>
-                        </section>
-                    </section>
-                </section>
-
-                <!-- Card Delete -->
-                <section class="col">
-                    <section class="card h-100">
-                        <img src="images/delete.jpg" class="card-img-top" alt="Imagem do card Delete">
-                        <section class="card-body">
-                            <h5 class="card-title">Delete - Excluir</h5>
-                            <p class="card-text">A quarta operação do CRUD. Permite a exclusão ou remoção de registros
-                                da base
-                                de dados.</p>
-                            <a href="#" class="btn btn-primary">Saiba mais</a>
-                        </section>
-                    </section>
-                </section>
-            </section>
-        </section>
-        <!-- Fim dos Cards -->
-
-        <!-- Footer -->
-        <section class="container" id="footer">
-            <!-- Título do rodapé -->
-            <section class="col-12">
-                <h4 class="title text-primary">Contato</h4>
-            </section>
-
-            <!-- Informações de contato -->
-            <section class="row row-cols-1 row-cols-md-2">
-                <!-- Formulário de contato -->
-                <section class="col">
-                    <form>
-                        <div class="mb-3">
-                            <label for="contact-name" class="form-label">Nome</label>
-                            <input type="text" class="form-control" id="contact-name" required>
+    <main>
+        <section id="hero" class="py-5 bg-gradient">
+            <div class="container py-lg-4 d-flex flex-column flex-lg-row align-items-center gap-5">
+                <div class="col-lg-6">
+                    <p class="text-uppercase text-primary fw-semibold mb-2">Sistema da Cozinha</p>
+                    <h1 class="fw-bold display-5">Controle simples de caixa e embalagens</h1>
+                    <p class="lead text-muted mt-3">Visualize entradas e saídas em tempo real, acompanhe o estoque de
+                        embalagens e mantenha toda a equipe alinhada para as rotinas da alimentação infantil.</p>
+                    <div class="d-flex flex-wrap gap-3 mt-4">
+                        <a class="btn btn-primary px-4" href="#financeiro"><i class="bi bi-cash-coin me-2"></i>Abrir
+                            caixa</a>
+                        <a class="btn btn-outline-primary px-4" href="#estoque"><i class="bi bi-box-seam me-2"></i>
+                            Ver embalagens</a>
+                    </div>
+                </div>
+                <div class="col-lg-5 ms-lg-auto">
+                    <div class="card shadow-lg border-0 hero-card">
+                        <div class="card-body p-4">
+                            <div class="d-flex align-items-center justify-content-between">
+                                <h5 class="mb-0">Resumo do dia</h5>
+                                <span class="badge bg-success-subtle text-success">Atualizado</span>
+                            </div>
+                            <div class="row g-3 mt-3">
+                                <div class="col-6">
+                                    <div class="mini-card bg-soft-success">
+                                        <p class="text-muted mb-1">Entradas</p>
+                                        <h4 class="fw-bold">R$ 4.250</h4>
+                                        <small class="text-success"><i class="bi bi-arrow-up"></i> +12%</small>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="mini-card bg-soft-warning">
+                                        <p class="text-muted mb-1">Saídas</p>
+                                        <h4 class="fw-bold">R$ 2.180</h4>
+                                        <small class="text-warning"><i class="bi bi-arrow-down"></i> -4%</small>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="mini-card bg-soft-primary">
+                                        <div class="d-flex align-items-center justify-content-between">
+                                            <div>
+                                                <p class="text-muted mb-1">Saldo disponível</p>
+                                                <h4 class="fw-bold">R$ 12.540</h4>
+                                            </div>
+                                            <i class="bi bi-shield-check text-primary fs-3"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-muted small mb-0 mt-3">Dados ilustrativos. Personalize com as informações da
+                                sua operação.</p>
                         </div>
-                        <div class="mb-3">
-                            <label for="contact-email" class="form-label">Email</label>
-                            <input type="email" class="form-control" id="contact-email" required>
-                        </div>
-                        <div class="mb-3">
-                            <label for="contact-message" class="form-label">Mensagem</label>
-                            <textarea class="form-control" id="contact-message" rows="4" required></textarea>
-                        </div>
-                        <button type="submit" class="btn btn-primary">Enviar mensagem</button>
-                    </form>
-                </section>
-
-                <!-- Informações de contato -->
-                <section class="col">
-                    <p><strong>Email:</strong> contato@agenda-crud.com</p>
-                    <p><strong>Telefone:</strong> (11) 1234-5678</p>
-                    <p><strong>Endereço:</strong> Rua da Agenda, 123 - Sala 456</p>
-                </section>
-            </section>
+                    </div>
+                </div>
+            </div>
         </section>
-        <!-- Fim do Footer -->
-        <!DOCTYPE html>
-        <html lang="pt-BR">
-        
-        <head>
-            <!-- Meta tags -->
-            <meta charset="UTF-8">
-            <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-            <meta name="description" content="Your website description">
-        
-            <!-- Bootstrap CSS -->
-            <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"
-                integrity="sha384-B4gt1jrGC7Jh4AgTPSdUtOBvfO8sh+WyGl5XM5ErA6Dd1EuqjN5tXerTQQAZI"
-                crossorigin="anonymous">
-        
-            <!-- Your CSS styles (assuming it's included in the illegal.js file) -->
-            <link rel="stylesheet" href="css/illegal.css">
-        
-            <!-- Page title -->
-            <title>Your Page Title</title>
-        </head>
-        
-        <body>
-            <!-- Main content section -->
-            <section class="container-fluid">
-                <!-- Section for links or maps -->
-                <section class="col-12 col-md-5" id="links-container">
-                    <embed type="text/html"
-                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3726.460360770517!2d-48.50796188951947!3d-20.93401988061121!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94bbe4426cf78d4d%3A0xf2299afcfbf0457e!2sR.%20L%C3%BAcio%20Sarti%2C%20809%20-%20Parque%20Eldorado%2C%20Bebedouro%20-%20SP%2C%2014706-120!5e0!3m2!1spt-BR!2sbr!4v1699205882810!5m2!1spt-BR!2sbr"
-                        width="100%" height="100%" frameboard="0" style="border:0;" allowfullscreen=""
-                        loading="lazy" referrerpolicy="no-referrer-when-downgrade">
-                </section>
-        
-                <!-- Modals section -->
-                <section class="modal" id="modalView" tabindex="-1">
-                    <!-- Modal for viewing elements -->
-                    <section class="modal-dialog modal-xl">
-                        <section class="modal-content">
-                            <section class="modal-header">
-                                <h5 class="modal-title">Relação de clientes</h5>
-                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                            </section>
-                            <section class="modal-body bg-cor-menu">
-                                <!-- Table for displaying client information -->
-                                <table class="table">
-                                    <thead class="thead-dark">
-                                        <!-- Table headers -->
-                                        <tr>
-                                            <th scope="col">CPF</th>
-                                            <th scope="col">Nome</th>
-                                            <th scope="col">RG</th>
-                                            <th scope="col">Data de nascimento</th>
-                                            <th scope="col">Telefone</th>
-                                            <th scope="col">E-mail</th>
-                                            <th scope="col">Situação</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <!-- Table rows with client data -->
-                                        <tr>
-                                            <th scope="row">111.111.111-11</th>
-                                            <td>Fulano de Tal</td>
-                                            <td>15.256.145-X</td>
-                                            <td>01/01/2000</td>
-                                            <td>(17) 99999-9999</td>
-                                            <td>fulano@gmeil.com</td>
-                                            <td>Ativo</td>
-                                        </tr>
-                                        <!-- Additional client rows -->
-                                    </tbody>
-                                </table>
-                            </section>
-                            <section class="modal-footer">
-                                <!-- Modal buttons -->
-                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
-                                <button type="button" class="btn btn-primary">Salvar</button>
-                            </section>
-                        </section>
-                    </section>
-                </section>
-        
-                <!-- Modal for creating a new client -->
-                <section class="modal fade" id="modalCreate" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-                    <section class="modal-dialog modal-dialog-centered modal-lg">
-                        <section class="modal-content">
-                            <section class="modal-header">
-                                <h1 class="modal-title fs-5" id="mensagem">Novo Cliente</h1>
-                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                            </section>
-                            <section class="modal-body bg-crud">
-                                <!-- Form for entering new client information -->
-                                <form>
-                                    <!-- Form groups for different information fields -->
-                                    <section class="form-group row">
-                                        <!-- Individual form fields -->
-                                        <section class="form-group col-md-3">
-                                            <label for="inputCPF">CPF</label>
-                                            <input type="text" class="form-control" id="inputCPF" maxlength="11" data-index="new"
-                                                placeholder="CPF">
-                                        </section>
-                                        <!-- Additional form fields for name and RG -->
-                                    </section>
-                                    <!-- Additional form groups for other information fields -->
+
+        <section class="py-5" id="como-usar">
+            <div class="container">
+                <div class="row g-4 align-items-center">
+                    <div class="col-lg-7">
+                        <div class="card shadow-sm border-0 h-100">
+                            <div class="card-body p-4">
+                                <p class="text-uppercase text-muted fw-semibold mb-1">Passo a passo</p>
+                                <h3 class="fw-bold">Como usar sem saber programar</h3>
+                                <ol class="mt-3 ps-3 d-grid gap-3 guia-lista">
+                                    <li>
+                                        <strong>Abrir o painel:</strong> faça download da pasta e dê um duplo clique em <code>index.html</code> para abrir no navegador.
+                                    </li>
+                                    <li>
+                                        <strong>Compartilhar:</strong> copie o "Link do painel" na seção <em>Acesso rápido</em> e envie para o time (se estiver numa rede interna, compartilhe esse endereço local).
+                                    </li>
+                                    <li>
+                                        <strong>Colocar no ar:</strong> se quiser um link público, hospede a pasta em qualquer serviço de páginas estáticas (ex.: GitHub Pages, Netlify ou Vercel) e use o mesmo link copiado.
+                                    </li>
+                                    <li>
+                                        <strong>Configurar dados reais:</strong> edite os textos de entradas, saídas e estoque diretamente no arquivo <code>index.html</code> para refletir seus valores.
+                                    </li>
+                                </ol>
+                                <div class="alert alert-primary d-flex align-items-start gap-3 mb-0">
+                                    <i class="bi bi-info-circle-fill fs-4"></i>
+                                    <div>
+                                        <strong>Dica:</strong> adicione esta página aos favoritos ou fixe na tela inicial do computador da cozinha para abrir sempre no mesmo lugar.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-5">
+                        <div class="card shadow-sm border-0 h-100">
+                            <div class="card-body p-4">
+                                <p class="text-uppercase text-muted fw-semibold mb-1">Suporte rápido</p>
+                                <h4 class="fw-bold">FAQ do painel</h4>
+                                <div class="d-grid gap-3 mt-3">
+                                    <div>
+                                        <p class="fw-semibold mb-1">1. O link não copia?</p>
+                                        <p class="text-muted mb-0">Clique no botão copiar. Se o navegador bloquear, selecione o texto do link e use <kbd>Ctrl + C</kbd>.</p>
+                                    </div>
+                                    <div>
+                                        <p class="fw-semibold mb-1">2. Posso usar no celular?</p>
+                                        <p class="text-muted mb-0">Sim. Escaneie o QR Code em <em>Acesso rápido</em> ou envie o link por WhatsApp.</p>
+                                    </div>
+                                    <div>
+                                        <p class="fw-semibold mb-1">3. Precisa instalar algo?</p>
+                                        <p class="text-muted mb-0">Não. É apenas uma página web; basta abrir o arquivo ou o link hospedado.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-4" id="acesso">
+            <div class="container">
+                <div class="card shadow-sm border-0 access-card">
+                    <div class="card-body d-flex flex-column flex-lg-row align-items-lg-center gap-4">
+                        <div class="flex-fill">
+                            <p class="text-uppercase text-muted fw-semibold mb-1">Acesso rápido</p>
+                            <h4 class="fw-bold mb-1">Link pronto para o painel</h4>
+                            <p class="text-muted mb-0">Compartilhe com a equipe. O link abaixo abre exatamente essa
+                                página do painel.</p>
+                        </div>
+                        <div class="link-actions flex-fill d-flex flex-column gap-2">
+                            <div class="input-group link-box">
+                                <span class="input-group-text"><i class="bi bi-link-45deg"></i></span>
+                                <input type="text" id="panelLink" class="form-control" readonly>
+                                <button class="btn btn-primary" id="copyLink"><i class="bi bi-clipboard me-2"></i>Copiar
+                                    link</button>
+                            </div>
+                            <div class="d-flex flex-wrap gap-2">
+                                <button class="btn btn-outline-primary" id="openLink"><i
+                                        class="bi bi-box-arrow-up-right me-2"></i>Abrir em nova guia</button>
+                                <div class="d-flex align-items-center gap-2 small text-success" id="copyStatus" role="status"
+                                    aria-live="polite"></div>
+                            </div>
+                        </div>
+                        <div class="qr-wrapper text-center">
+                            <div class="qr-box shadow-sm">
+                                <img id="qrCode" alt="QR Code para acessar o painel" class="img-fluid">
+                            </div>
+                            <small class="text-muted d-block mt-2">Escaneie no celular</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="financeiro" class="py-5">
+            <div class="container">
+                <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3">
+                    <div>
+                        <p class="text-uppercase text-muted fw-semibold mb-1">Fluxo de caixa</p>
+                        <h2 class="fw-bold mb-0">Entradas e saídas</h2>
+                    </div>
+                    <div class="d-flex flex-wrap gap-2">
+                        <button class="btn btn-outline-secondary"><i class="bi bi-arrow-repeat me-2"></i>Hoje</button>
+                        <button class="btn btn-outline-secondary">Semana</button>
+                        <button class="btn btn-outline-secondary">Mês</button>
+                        <button class="btn btn-primary"><i class="bi bi-plus-lg me-2"></i>Novo registro</button>
+                    </div>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-lg-4">
+                        <div class="card shadow-sm border-0 h-100">
+                            <div class="card-body">
+                                <h5 class="card-title">Entradas recentes</h5>
+                                <ul class="list-group list-group-flush">
+                                    <li class="list-group-item d-flex align-items-center justify-content-between">
+                                        Refeições vendidas <span class="badge bg-success-subtle text-success">R$ 820</span>
+                                    </li>
+                                    <li class="list-group-item d-flex align-items-center justify-content-between">Vale
+                                        alimentação <span class="badge bg-success-subtle text-success">R$ 1.120</span>
+                                    </li>
+                                    <li class="list-group-item d-flex align-items-center justify-content-between">Pedido
+                                        escola A <span class="badge bg-success-subtle text-success">R$ 2.310</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-8">
+                        <div class="card shadow-sm border-0 h-100">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <h5 class="card-title mb-0">Movimentações</h5>
+                                    <span class="text-muted small">Ordenado por data</span>
+                                </div>
+                                <div class="table-responsive">
+                                    <table class="table align-middle mb-0">
+                                        <thead>
+                                            <tr>
+                                                <th>Data</th>
+                                                <th>Descrição</th>
+                                                <th>Tipo</th>
+                                                <th class="text-end">Valor</th>
+                                                <th class="text-end">Responsável</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>12/03</td>
+                                                <td>Compra de frutas orgânicas</td>
+                                                <td><span class="badge bg-warning-subtle text-warning">Saída</span></td>
+                                                <td class="text-end text-danger">- R$ 680,00</td>
+                                                <td class="text-end">Ana</td>
+                                            </tr>
+                                            <tr>
+                                                <td>12/03</td>
+                                                <td>Refeições – contrato escola B</td>
+                                                <td><span class="badge bg-success-subtle text-success">Entrada</span></td>
+                                                <td class="text-end text-success">R$ 1.950,00</td>
+                                                <td class="text-end">Marcos</td>
+                                            </tr>
+                                            <tr>
+                                                <td>11/03</td>
+                                                <td>Reposição de descartáveis</td>
+                                                <td><span class="badge bg-warning-subtle text-warning">Saída</span></td>
+                                                <td class="text-end text-danger">- R$ 420,00</td>
+                                                <td class="text-end">Patrícia</td>
+                                            </tr>
+                                            <tr>
+                                                <td>10/03</td>
+                                                <td>Pagamento fornecedor de laticínios</td>
+                                                <td><span class="badge bg-warning-subtle text-warning">Saída</span></td>
+                                                <td class="text-end text-danger">- R$ 1.050,00</td>
+                                                <td class="text-end">Ana</td>
+                                            </tr>
+                                            <tr>
+                                                <td>10/03</td>
+                                                <td>Vendas via delivery infantil</td>
+                                                <td><span class="badge bg-success-subtle text-success">Entrada</span></td>
+                                                <td class="text-end text-success">R$ 1.320,00</td>
+                                                <td class="text-end">Lucas</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="estoque" class="py-5 bg-light">
+            <div class="container">
+                <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3">
+                    <div>
+                        <p class="text-uppercase text-muted fw-semibold mb-1">Estoque</p>
+                        <h2 class="fw-bold mb-0">Embalagens e insumos</h2>
+                    </div>
+                    <div class="d-flex flex-wrap gap-2">
+                        <button class="btn btn-outline-secondary"><i class="bi bi-cloud-download me-2"></i>Exportar</button>
+                        <button class="btn btn-primary"><i class="bi bi-plus-lg me-2"></i>Nova entrada</button>
+                    </div>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-lg-4">
+                        <div class="card shadow-sm border-0 h-100">
+                            <div class="card-body">
+                                <h5 class="card-title">Alertas rápidos</h5>
+                                <ul class="list-unstyled mt-3 mb-0 d-grid gap-3">
+                                    <li class="d-flex align-items-start gap-3">
+                                        <span class="alert-dot bg-warning"></span>
+                                        <div>
+                                            <p class="mb-1 fw-semibold">Potes 500 ml</p>
+                                            <small class="text-muted">Estoque crítico. Planejar compra para amanhã.</small>
+                                        </div>
+                                    </li>
+                                    <li class="d-flex align-items-start gap-3">
+                                        <span class="alert-dot bg-primary"></span>
+                                        <div>
+                                            <p class="mb-1 fw-semibold">Tampas coloridas</p>
+                                            <small class="text-muted">Repor após fechamento do turno.</small>
+                                        </div>
+                                    </li>
+                                    <li class="d-flex align-items-start gap-3">
+                                        <span class="alert-dot bg-success"></span>
+                                        <div>
+                                            <p class="mb-1 fw-semibold">Sacos térmicos</p>
+                                            <small class="text-muted">Quantidade segura para 5 dias.</small>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-8">
+                        <div class="card shadow-sm border-0 h-100">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <h5 class="card-title mb-0">Itens em estoque</h5>
+                                    <div class="d-flex gap-2">
+                                        <input type="search" class="form-control form-control-sm" placeholder="Buscar item">
+                                        <select class="form-select form-select-sm" aria-label="Filtro de status">
+                                            <option selected>Todos</option>
+                                            <option value="1">Crítico</option>
+                                            <option value="2">Repor</option>
+                                            <option value="3">OK</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="table-responsive">
+                                    <table class="table align-middle">
+                                        <thead>
+                                            <tr>
+                                                <th>Item</th>
+                                                <th class="text-center">Em estoque</th>
+                                                <th class="text-center">Consumo médio</th>
+                                                <th>Status</th>
+                                                <th class="text-end">Última entrada</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>Potinho 250 ml</td>
+                                                <td class="text-center">280 un</td>
+                                                <td class="text-center">60 / dia</td>
+                                                <td><span class="badge bg-warning-subtle text-warning">Repor</span></td>
+                                                <td class="text-end">09/03</td>
+                                            </tr>
+                                            <tr>
+                                                <td>Potes 500 ml</td>
+                                                <td class="text-center">120 un</td>
+                                                <td class="text-center">70 / dia</td>
+                                                <td><span class="badge bg-danger-subtle text-danger">Crítico</span></td>
+                                                <td class="text-end">07/03</td>
+                                            </tr>
+                                            <tr>
+                                                <td>Tampas universais</td>
+                                                <td class="text-center">650 un</td>
+                                                <td class="text-center">90 / dia</td>
+                                                <td><span class="badge bg-success-subtle text-success">OK</span></td>
+                                                <td class="text-end">11/03</td>
+                                            </tr>
+                                            <tr>
+                                                <td>Etiquetas térmicas</td>
+                                                <td class="text-center">1.200 un</td>
+                                                <td class="text-center">150 / dia</td>
+                                                <td><span class="badge bg-success-subtle text-success">OK</span></td>
+                                                <td class="text-end">12/03</td>
+                                            </tr>
+                                            <tr>
+                                                <td>Sacos térmicos</td>
+                                                <td class="text-center">90 un</td>
+                                                <td class="text-center">18 / dia</td>
+                                                <td><span class="badge bg-primary-subtle text-primary">Monitorar</span></td>
+                                                <td class="text-end">10/03</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contato" class="py-5">
+            <div class="container">
+                <div class="row g-4 align-items-center">
+                    <div class="col-lg-6">
+                        <h2 class="fw-bold">Precisa de ajustes para sua operação?</h2>
+                        <p class="text-muted">Envie sugestões e atualizações. O painel é simples, mas pode receber os
+                            campos específicos para a sua equipe: responsáveis, rotas de entrega e lotes de produção.</p>
+                        <ul class="list-unstyled d-grid gap-2 mt-3">
+                            <li class="d-flex align-items-center gap-2"><i class="bi bi-check-circle-fill text-success"></i>
+                                Visão clara de receitas e despesas</li>
+                            <li class="d-flex align-items-center gap-2"><i class="bi bi-check-circle-fill text-success"></i>
+                                Estoque de embalagens com alertas de reposição</li>
+                            <li class="d-flex align-items-center gap-2"><i class="bi bi-check-circle-fill text-success"></i>
+                                Layout pensado para equipes operacionais</li>
+                        </ul>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="card shadow-sm border-0">
+                            <div class="card-body p-4">
+                                <h5 class="card-title">Mensagem</h5>
+                                <form class="mt-3">
+                                    <div class="mb-3">
+                                        <label for="nome" class="form-label">Nome</label>
+                                        <input type="text" id="nome" class="form-control" placeholder="Responsável do time">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="email" class="form-label">E-mail</label>
+                                        <input type="email" id="email" class="form-control" placeholder="contato@empresa.com">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="mensagem" class="form-label">Observações</label>
+                                        <textarea id="mensagem" rows="4" class="form-control"
+                                            placeholder="Quais campos ou filtros precisa?"></textarea>
+                                    </div>
+                                    <button type="button" class="btn btn-primary w-100">Enviar</button>
                                 </form>
-                            </section>
-                            <section class="modal-footer">
-                                <!-- Form buttons for clearing, closing, and saving -->
-                                <button type="reset" class="btn btn-danger" id="limpar">Limpar</button>
-                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
-                                <button type="submit" class="btn btn-primary" id="salvar">Salvar</button>
-                            </section>
-                        </section>
-                    </section>
-                </section>
-        
-                <!-- Bootstrap JS -->
-                <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
-                    integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL"
-                    crossorigin="anonymous"></script>
-        
-                <!-- JQuery and JQuery Mask -->
-                <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
-                <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.16/jquery.mask.min.js"></script>
-        
-                <!-- Your custom JavaScript -->
-                <script src="js/illegal.js"></script>
-        </body>
-        
-        </html>
-        
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-dark text-white py-4">
+        <div class="container d-flex flex-column flex-lg-row justify-content-between align-items-center gap-3">
+            <div>
+                <h6 class="mb-1">NutriKids Operações</h6>
+                <small class="text-white-50">Controle de caixa e embalagens para alimentação infantil.</small>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+                <span class="text-white-50">contato@nurikids.com</span>
+                <span class="text-white-50">(11) 99999-9999</span>
+                <div class="social-icons">
+                    <i class="bi bi-whatsapp"></i>
+                    <i class="bi bi-envelope"></i>
+                    <i class="bi bi-geo-alt"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL"
+        crossorigin="anonymous"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const linkInput = document.getElementById('panelLink');
+            const copyButton = document.getElementById('copyLink');
+            const openButton = document.getElementById('openLink');
+            const qrCode = document.getElementById('qrCode');
+            const status = document.getElementById('copyStatus');
+
+            const currentUrl = window.location.href.split('#')[0];
+            linkInput.value = currentUrl;
+            qrCode.src = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(currentUrl)}`;
+
+            openButton.addEventListener('click', () => window.open(currentUrl, '_blank'));
+
+            copyButton.addEventListener('click', async () => {
+                try {
+                    await navigator.clipboard.writeText(currentUrl);
+                    status.innerHTML = '<i class="bi bi-check-circle-fill"></i> Link copiado';
+                    status.classList.add('text-success');
+                } catch (error) {
+                    linkInput.select();
+                    document.execCommand('copy');
+                    status.innerHTML = '<i class="bi bi-clipboard"></i> Link pronto para copiar';
+                    status.classList.add('text-success');
+                }
+                setTimeout(() => status.textContent = '', 3000);
+            });
+        });
+    </script>
+</body>
+
+</html>
